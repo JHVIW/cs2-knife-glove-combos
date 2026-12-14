@@ -1,0 +1,31 @@
+name: Daily CS2 Combo Price Update
+
+on:
+  schedule:
+    - cron: "0 7 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  update-prices:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Sync live prices from knifeglove.gg
+        run: python3 scripts/update_readme.py
+
+      - name: Commit and push if updated
+        run: |
+          git config user.name "knifeglove-bot"
+          git config user.email "bot@knifeglove.gg"
+          git add README.md
+          if git diff --cached --quiet; then
+            echo "No price changes today."
+          else
+            git commit -m "chore: daily CS2 combo price sync ($(date -u +'%Y-%m-%d'))"
+            git push
+          fi
