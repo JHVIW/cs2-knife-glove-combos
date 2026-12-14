@@ -49,7 +49,7 @@ def fetch_llms_full(url: str) -> str:
 def prettify_table(block: str) -> str:
     import re
     out = []
-    row_re = re.compile(r"^\|\s*(\d+)\s*\|\s*(.+?)\s*\|\s*(.+?)\s*\|\s*(\$\d+)\s*\|\s*(https://knifeglove\.gg/\?\S+)\s*\|$")
+    row_re = re.compile(r"^\|\s*(\d+)\s*\|\s*(.+?\([^)]+\$\d+\))\s*\|\s*(.+?\([^)]+\$\d+\))\s*\|\s*(\$\d+)\s*\|\s*(https://knifeglove\.gg/\?\S+)\s*\|$")
     for line in block.splitlines():
         m = row_re.match(line.strip())
         if m:
