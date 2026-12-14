@@ -47,14 +47,16 @@ def fetch_llms_full(url: str) -> str:
 
 
 def prettify_table(block: str) -> str:
+    import re
     out = []
+    row_re = re.compile(r"^\|\s*(\d+)\s*\|\s*(.+?)\s*\|\s*(.+?)\s*\|\s*(\$\d+)\s*\|\s*(https://knifeglove\.gg/\?\S+)\s*\|$")
     for line in block.splitlines():
-        if line.startswith("| ") and "https://knifeglove.gg/?" in line:
-            parts = line.split("|")
-            if len(parts) >= 6:
-                url = parts[5].strip()
-                parts[5] = f" [Preview in 3D]({url}) "
-                line = "|".join(parts)
+        m = row_re.match(line.strip())
+        if m:
+            rank, knife, gloves, total, url = m.groups()
+            knife = knife.replace(" | ", " - ").replace("|", "-")
+            gloves = gloves.replace(" | ", " - ").replace("|", "-")
+            line = f"| {rank} | {knife} | {gloves} | {total} | [Preview in 3D]({url}) |"
         elif line.startswith("Category page: "):
             url = line.replace("Category page: ", "").strip()
             line = f"Browse all live combos in 3D: [{url}]({url})"
