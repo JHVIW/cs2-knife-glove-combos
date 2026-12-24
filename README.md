@@ -1,6 +1,6 @@
 # Best CS2 Knife & Glove Combos by Color & Budget (2026)
 
-Auto-updated daily visual reference of Counter-Strike 2 (CS2) knife and glove combinations sorted by color theme and budget tier, with live market prices and instant browser-based 3D first-person previews. (Last synced: **2026-12-23**)
+Auto-updated daily visual reference of Counter-Strike 2 (CS2) knife and glove combinations sorted by color theme and budget tier, with live market prices and instant browser-based 3D first-person previews. (Last synced: **2026-12-24**)
 
 - **Interactive 3D Combo Builder (free, no login):** [https://knifeglove.gg](https://knifeglove.gg)
 - **Match Your Existing Steam Inventory (no login):** [https://knifeglove.gg/match-my-inventory](https://knifeglove.gg/match-my-inventory)
